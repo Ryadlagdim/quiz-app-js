@@ -1,0 +1,9 @@
+{
+  "name": "quiz-app-js",
+  "version": "1.0.0",
+  "description": "A dependency-free quiz app in vanilla JavaScript with a tested quiz engine.",
+  "scripts": {
+    "test": "node tests/engine.test.js"
+  },
+  "license": "MIT"
+}
