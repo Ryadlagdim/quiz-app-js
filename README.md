@@ -2,6 +2,12 @@
 
 A dependency-free quiz app in vanilla JavaScript. The quiz logic lives in a separate, DOM-free engine that is fully unit-tested with Node's built-in `assert`.
 
+## Screenshots
+
+![Question](screenshots/question.png)
+
+![Answer feedback](screenshots/answered.png)
+
 ## Features
 
 - 10 built-in questions across Web, Programming and Databases
