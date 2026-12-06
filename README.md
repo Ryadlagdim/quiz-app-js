@@ -1,5 +1,7 @@
 # DevQuiz - JavaScript Quiz App
 
+**Live demo:** [https://ryadlagdim.github.io/quiz-app-js/](https://ryadlagdim.github.io/quiz-app-js/)
+
 A dependency-free quiz app in vanilla JavaScript. The quiz logic lives in a separate, DOM-free engine that is fully unit-tested with Node's built-in `assert`.
 
 ## Screenshots

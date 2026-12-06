@@ -41,3 +41,20 @@ select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #2a
 .timer { font-weight:700; color:var(--accent); }
 .timer.low { color:var(--danger); }
 .sr { position:absolute; left:-9999px; }
+
+/* Theme: neon arcade */
+:root { --bg:#07040f; --card:#0e0820; --accent:#00f0ff; --accent2:#ff2bd6; --text:#f1e9ff; --muted:#a79bc4; --danger:#ff3860; }
+body { font-family:ui-monospace,'Cascadia Code',Menlo,Consolas,monospace; background:radial-gradient(800px 500px at 20% 0%, #2a0b45, transparent), radial-gradient(700px 500px at 90% 100%, #04283a, var(--bg)); }
+h1 { font-size:38px; text-transform:uppercase; letter-spacing:.18em; color:var(--accent); text-shadow:0 0 12px var(--accent), 0 0 32px rgba(0,240,255,.5); }
+.card { border-radius:2px; border:1px solid var(--accent2); box-shadow:0 0 22px rgba(255,43,214,.35), inset 0 0 22px rgba(255,43,214,.08); }
+.badge { background:transparent; border:1px solid var(--accent2); color:var(--accent2); border-radius:2px; text-transform:uppercase; letter-spacing:.1em; font-size:12px; }
+#bar { border-radius:0; background:#1b1235; } #bar-fill { background:linear-gradient(90deg,var(--accent2),var(--accent)); box-shadow:0 0 10px var(--accent); }
+h2 { text-transform:none; }
+.choice { border-radius:2px; background:#120a28; border:1px solid #3b2a66; }
+.choice:hover:not(:disabled) { border-color:var(--accent); box-shadow:0 0 12px rgba(0,240,255,.45); }
+.choice.correct { border-color:#39ff88; background:rgba(57,255,136,.12); box-shadow:0 0 12px rgba(57,255,136,.4); }
+.choice.wrong { border-color:var(--danger); background:rgba(255,56,96,.12); }
+#restart, #start { background:var(--accent2); color:#fff; border-radius:2px; text-transform:uppercase; letter-spacing:.12em; box-shadow:0 0 16px rgba(255,43,214,.6); padding:12px 22px; border:none; font-weight:700; cursor:pointer; font-family:inherit; }
+select { border-radius:2px; background:#120a28; border:1px solid #3b2a66; }
+.score { color:var(--accent); text-shadow:0 0 14px var(--accent); }
+.timer { color:var(--accent); } .timer.low { color:var(--danger); text-shadow:0 0 8px var(--danger); }
