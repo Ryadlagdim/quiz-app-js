@@ -12,6 +12,10 @@ A dependency-free quiz app in vanilla JavaScript. The quiz logic lives in a sepa
 
 ![Results](screenshots/result.png)
 
+Responsive from 375px phones to wide desktops:
+
+<img src="screenshots/mobile.png" alt="Mobile view" width="260">
+
 ## Features
 
 - Pick a topic (All, Web, Programming, Databases); questions and answer order are shuffled every run

@@ -58,3 +58,8 @@ h2 { text-transform:none; }
 select { border-radius:2px; background:#120a28; border:1px solid #3b2a66; }
 .score { color:var(--accent); text-shadow:0 0 14px var(--accent); }
 .timer { color:var(--accent); } .timer.low { color:var(--danger); text-shadow:0 0 8px var(--danger); }
+
+/* Responsive */
+button, select { min-height:44px; }
+select, input { font-size:16px; }
+@media (max-width:480px) { h1 { font-size:30px; } }
