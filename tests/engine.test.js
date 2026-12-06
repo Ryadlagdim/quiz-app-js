@@ -62,4 +62,45 @@ test("bundled question bank is valid", () => {
   assert.strictEqual(quiz.result.total, QUESTIONS.length);
 });
 
+const E = require("../src/quizEngine.js");
+
+test("filterByCategory keeps only the chosen category", () => {
+  const web = E.filterByCategory(QUESTIONS, "Web");
+  assert.ok(web.length > 0 && web.every((q) => q.category === "Web"));
+  assert.strictEqual(E.filterByCategory(QUESTIONS, "all").length, QUESTIONS.length);
+});
+
+test("shuffleQuestions keeps every answer pointing at the same choice text", () => {
+  let seed = 7;
+  const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const shuffled = E.shuffleQuestions(QUESTIONS, rng);
+  assert.strictEqual(shuffled.length, QUESTIONS.length);
+  for (const q of shuffled) {
+    const orig = QUESTIONS.find((o) => o.text === q.text);
+    assert.strictEqual(q.choices[q.answer], orig.choices[orig.answer]);
+    assert.deepStrictEqual([...q.choices].sort(), [...orig.choices].sort());
+  }
+  new E.Quiz(shuffled);
+});
+
+test("shuffleQuestions does not mutate the original bank", () => {
+  const before = JSON.stringify(QUESTIONS);
+  E.shuffleQuestions(QUESTIONS);
+  assert.strictEqual(JSON.stringify(QUESTIONS), before);
+});
+
+test("a timed-out question (-1) counts as wrong and advances", () => {
+  const q = new Quiz(sample);
+  assert.strictEqual(q.answer(-1), false);
+  assert.strictEqual(q.index, 1);
+});
+
+test("best scores keep the maximum and survive corrupt storage", () => {
+  let b = E.updateBest({}, "Web", 60);
+  b = E.updateBest(b, "Web", 40);
+  assert.strictEqual(b.Web, 60);
+  assert.deepStrictEqual(E.parseBest("garbage"), {});
+  assert.deepStrictEqual(E.parseBest('{"Web":50,"x":"no","y":500}'), { Web: 50 });
+});
+
 console.log(`\n${passed} tests passed`);

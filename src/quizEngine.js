@@ -58,5 +58,47 @@
     }
   }
 
-  return { Quiz };
+  /* Questions for one category ("all" keeps everything). */
+  function filterByCategory(questions, category) {
+    if (!category || category === "all") return questions.slice();
+    return questions.filter((q) => q.category === category);
+  }
+
+  /* Shuffle question order and each question's choices; answer index is remapped.
+     rng is injectable so tests are deterministic. */
+  function shuffleQuestions(questions, rng = Math.random) {
+    const shuffle = (arr) => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    return shuffle(questions).map((q) => {
+      const order = shuffle(q.choices.map((_, i) => i));
+      return { ...q, choices: order.map((i) => q.choices[i]), answer: order.indexOf(q.answer) };
+    });
+  }
+
+  /* Keep the best percent per category; returns a new object. */
+  function updateBest(best, category, percent) {
+    const key = category || "all";
+    const prev = best && Number.isFinite(best[key]) ? best[key] : -1;
+    return { ...(best || {}), [key]: Math.max(prev, percent) };
+  }
+
+  function parseBest(json) {
+    try {
+      const v = JSON.parse(json || "{}");
+      if (!v || typeof v !== "object" || Array.isArray(v)) return {};
+      const out = {};
+      for (const [k, n] of Object.entries(v)) if (Number.isFinite(n) && n >= 0 && n <= 100) out[k] = n;
+      return out;
+    } catch (e) {
+      return {};
+    }
+  }
+
+  return { Quiz, filterByCategory, shuffleQuestions, updateBest, parseBest };
 });

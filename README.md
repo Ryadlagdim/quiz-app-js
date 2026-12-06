@@ -4,12 +4,17 @@ A dependency-free quiz app in vanilla JavaScript. The quiz logic lives in a sepa
 
 ## Screenshots
 
-![Question](screenshots/question.png)
+![Start screen](screenshots/start.png)
 
-![Answer feedback](screenshots/answered.png)
+![Question with timer](screenshots/app.png)
+
+![Results](screenshots/result.png)
 
 ## Features
 
+- Pick a topic (All, Web, Programming, Databases); questions and answer order are shuffled every run
+- Optional 15 second timer per question; running out of time counts as wrong and shows the right answer
+- Best score per topic is remembered in localStorage (handles blocked or corrupt storage)
 - 10 built-in questions across Web, Programming and Databases
 - Progress bar, category badge and instant right/wrong feedback
 - Score summary with a grade band (Excellent / Good / Fair / Keep practicing)
